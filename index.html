@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+
+  <!-- ================= CSS ================= -->
+  <style>
+    /* CSS Variables (Light Theme) */
+    :root {
+      --bg: #f4f6f8;
+      --sidebar: #1f2937;
+      --card: #ffffff;
+      --text: #111827;
+      --primary: #2563eb;
+    }
+
+    /* Dark Theme */
+    body.dark {
+      --bg: #0f172a;
+      --sidebar: #020617;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --primary: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Dashboard Grid */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      grid-template-rows: 60px 1fr;
+      grid-template-areas:
+        "sidebar header"
+        "sidebar main";
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--sidebar);
+      color: #fff;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 20px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #cbd5f5;
+      text-decoration: none;
+      margin: 12px 0;
+    }
+
+    .sidebar a:hover {
+      color: #fff;
+    }
+
+    /* Header */
+    .header {
+      grid-area: header;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .header button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      font-weight: bold;
+    }
+
+    /* Main Content */
+    .main {
+      grid-area: main;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-rows: 60px auto 1fr;
+        grid-template-areas:
+          "header"
+          "sidebar"
+          "main";
+      }
+
+      .sidebar {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Admin</h2>
+      <a href="#">Dashboard</a>
+      <a href="#">Users</a>
+      <a href="#">Reports</a>
+      <a href="#">Settings</a>
+    </aside>
+
+    <!-- Header -->
+    <header class="header">
+      <h1>Dashboard</h1>
+      <button onclick="toggleTheme()">Toggle Theme</button>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+      <div class="card">
+        <h3>Total Users</h3>
+        <p>1,240</p>
+      </div>
+      <div class="card">
+        <h3>Revenue</h3>
+        <p>$45,300</p>
+      </div>
+      <div class="card">
+        <h3>Orders</h3>
+        <p>786</p>
+      </div>
+      <div class="card">
+        <h3>Performance</h3>
+        <p>94%</p>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= JavaScript ================= -->
+  <script>
+    const body = document.body;
+
+    function toggleTheme() {
+      body.classList.toggle("dark");
+      localStorage.setItem(
+        "theme",
+        body.classList.contains("dark") ? "dark" : "light"
+      );
+    }
+
+    // Load saved theme on refresh
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      body.classList.add("dark");
+    }
+  </script>
+</body>
+</html>
