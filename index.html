@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Dashboard</title>
 
-  <!-- ================= CSS ================= -->
   <style>
-    /* CSS Variables (Light Theme) */
     :root {
       --bg: #f4f6f8;
       --sidebar: #1f2937;
@@ -15,8 +13,6 @@
       --text: #111827;
       --primary: #2563eb;
     }
-
-    /* Dark Theme */
     body.dark {
       --bg: #0f172a;
       --sidebar: #020617;
@@ -37,7 +33,7 @@
       min-height: 100vh;
     }
 
-    /* Dashboard Grid */
+    
     .dashboard {
       display: grid;
       grid-template-columns: 220px 1fr;
@@ -47,8 +43,6 @@
         "sidebar main";
       min-height: 100vh;
     }
-
-    /* Sidebar */
     .sidebar {
       grid-area: sidebar;
       background: var(--sidebar);
@@ -177,8 +171,6 @@
     </main>
 
   </div>
-
-  <!-- ================= JavaScript ================= -->
   <script>
     const body = document.body;
 
@@ -198,3 +190,4 @@
   </script>
 </body>
 </html>
+
